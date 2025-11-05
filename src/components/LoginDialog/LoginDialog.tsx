@@ -14,15 +14,30 @@
 * under the License.
 */
 
-import { type FC } from 'react';
+import { lazy, Suspense, type FC } from 'react';
 import type { LoginDialogProps } from './LoginDialog.types';
+import React from 'react';
+import type { LoginOptionProps } from './options/loginoption.types';
 
+
+export const LoginOption: React.FC<LoginOptionProps> = ({ type, ...props}) => {
+    const Component = lazy(() => import(`./options/${type}.tsx`));
+    // TODO Proper error handling;
+    return (
+        <Suspense fallback={<div>Loading component...</div>}>
+            <Component {...props} />
+        </Suspense>
+    );
+}
+ //{React.createElement(Component, { ...props})}
 const LoginDialog: FC<LoginDialogProps> = ({ schemes }) => {
     return (
     <div id="LoginDialog">
         {schemes.map((scheme, idx) => (
                  <button key={idx}>{scheme.title}</button>
         ))}
+        <LoginOption type="Button" message="a test"/>
+        <LoginOption type="Form" message="Form header"/>
     </div>
     );
 };
