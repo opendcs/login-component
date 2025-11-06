@@ -15,11 +15,11 @@
 */
 
 export interface Scheme {
-    title: string,
-    image?: URL,
-    opensWindow: boolean,
+    type: string,
+    display: URL | string,
     link: URL,
     inputs?: object;
+    // handlers?
 };
 
 
@@ -33,8 +33,8 @@ export async function fromOpenApiUrl(url: URL) : Promise<Array<Scheme>> {
         for (const scheme in apiSchemes)
         {
             schemes.push({
-                title: scheme,
-                opensWindow: false,
+                type: 'Form',
+                display: scheme,
                 link: new URL('/login', new URL(window.location.toString())),
                 inputs: {
                     "username": {"type": "text", "required": true},

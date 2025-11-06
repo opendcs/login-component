@@ -34,10 +34,11 @@ const LoginDialog: FC<LoginDialogProps> = ({ schemes }) => {
     return (
     <div id="LoginDialog">
         {schemes.map((scheme, idx) => (
-                 <button key={idx}>{scheme.title}</button>
+                 <button key={idx}>{scheme.display.toString()}</button>
         ))}
-        <LoginOption type="Button" message="a test"/>
-        <LoginOption type="Form" message="Form header"/>
+        <hr/>
+        <LoginOption type="Button" scheme = {{type: 'Button', display:'Local Button'}}/>
+        <LoginOption type="Form" scheme = {{type: 'Button', display:'Local Form'}}/>
     </div>
     );
 };

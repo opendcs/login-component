@@ -1,3 +1,4 @@
+import type { Scheme } from "../../../lib/schemes/Scheme.types";
 
 export interface LoginOptionProps {
     type: string;
@@ -6,10 +7,10 @@ export interface LoginOptionProps {
 }
 
 export interface ButtonProps extends LoginOptionProps {
-  message: string;
+  message: Scheme;
 }
 
 
 export interface FormProps extends LoginOptionProps {
-    message: string;
+    message: Scheme;
 }
