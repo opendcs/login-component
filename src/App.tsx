@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import './App.css'
 import LoginDialog from './components/LoginDialog'
-import { fromOpenApiUrl, type Scheme } from './lib/schemes/Scheme.types'
+import { type Scheme } from './lib/schemes/Scheme.types'
+import { fromOpenApiUrl } from './lib/schemes';
 
 function App() {
   const [schemes, setSchemes] = useState<Scheme[]>([]);

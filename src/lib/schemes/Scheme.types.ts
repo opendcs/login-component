@@ -21,28 +21,3 @@ export interface Scheme {
     inputs?: object;
     // handlers?
 };
-
-
-export async function fromOpenApiUrl(url: URL) : Promise<Array<Scheme>> {
-    const schemes: Array<Scheme> = Array.of();
-    const res = await fetch(url);
-    if (res.ok)
-    {
-        const data = await res.json();
-        const apiSchemes = data.components.securitySchemes;
-        for (const scheme in apiSchemes)
-        {
-            schemes.push({
-                type: 'Form',
-                display: scheme,
-                link: new URL('/login', new URL(window.location.toString())),
-                inputs: {
-                    "username": {"type": "text", "required": true},
-                    "password": {"type": "password", "required": true}
-                }
-            });
-        }
-    }
-
-    return schemes;
-}

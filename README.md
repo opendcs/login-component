@@ -7,3 +7,12 @@ However, component itself will simply take sufficient definitions to render so i
 
 
 We also intend to release a WebComponent version of this for those not wanting to use react, at least directly.
+
+given the difficulties of ver generic components the tentative plan is:
+
+- standalone library to process OpenAPI extensions and define "login component" inputs
+- React component with specific theme control exposed
+- React Bootstrap component
+- React component for at least one other framework
+
+starting with the first 2 and expanding as time permits
