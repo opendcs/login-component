@@ -1,5 +1,4 @@
-import { OpenApiBuilder, OpenAPIObject } from "openapi3-ts/oas30";
-import type { Input, Scheme } from "./Scheme.types";
+import type { Scheme } from "./Scheme.types";
 
 
 export async function fromOpenApiUrl(url: URL) : Promise<Array<Scheme>> {
