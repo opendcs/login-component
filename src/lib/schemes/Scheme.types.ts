@@ -14,10 +14,15 @@
 * under the License.
 */
 
+export interface Input {
+    type: string,
+    required: boolean
+};
+
 export interface Scheme {
     type: string,
     display: URL | string,
     link: URL,
-    inputs?: object;
+    inputs: Record<string,Input>;
     // handlers?
 };

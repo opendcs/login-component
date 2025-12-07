@@ -1,4 +1,5 @@
-import type { Scheme } from "./Scheme.types";
+import { OpenApiBuilder, OpenAPIObject } from "openapi3-ts/oas30";
+import type { Input, Scheme } from "./Scheme.types";
 
 
 export async function fromOpenApiUrl(url: URL) : Promise<Array<Scheme>> {
@@ -14,20 +15,16 @@ export async function fromOpenApiUrl(url: URL) : Promise<Array<Scheme>> {
 
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-export async function fromOpenApiData(spec: any) : Promise<Array<Scheme>> {
+export async function fromOpenApiData(spec: Record<string, any>) : Promise<Array<Scheme>> {
     const schemes: Array<Scheme> = Array.of();
-    const apiSchemes = spec.components.securitySchemes;
+    if (spec.components != null) {
+        const apiSchemes = spec.components.securitySchemes!;
         for (const scheme in apiSchemes)
         {
-            schemes.push({
-                type: 'Form',
-                display: scheme,
-                link: new URL('/login', new URL(globalThis.location.toString())),
-                inputs: {
-                    "username": {"type": "text", "required": true},
-                    "password": {"type": "password", "required": true}
-                }
-            });
+            const option: Scheme = apiSchemes[scheme]['x-login-option'];
+            schemes.push(option);
         }
+            
+    }
     return schemes;
 }

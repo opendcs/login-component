@@ -1,0 +1,32 @@
+{
+  "openapi" : "3.0.1",
+  "info" : {
+    "title" : "OpenDCS - Swagger",
+    "description" : "OpenDCS Rest API is web application that provides access to the OpenDCS database using JSON (Java Script Object Notation). Source and documentation may be found here: [Github Documentation](https://github.com/opendcs/rest_api)",
+    "version" : "0.0.3"
+  },
+  "components" : {
+    "securitySchemes" : {
+      "default" : {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "JSESSIONID",
+        "description": "default login",
+        "x-login-option": {
+            "type": "Form",
+            "link": "/credentials",
+            "display": "BuiltIn Auth",
+            "inputs": {
+                "username": {
+                    "type": "text"
+
+                },
+                "password": {
+                    "type": "password"
+                }
+            }
+        }
+      }
+    }
+  }
+}
